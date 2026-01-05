@@ -7,9 +7,6 @@ ssh <uniquename>@greatlakes.arc-ts.umich.edu
 ```
 
 Clone the repo
-```
-git clone git@github.com:schavan04/priority-based-kernel-fusion.git
-```
 
 Load the modules
 
