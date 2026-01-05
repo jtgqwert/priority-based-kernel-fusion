@@ -1,0 +1,77 @@
+============================================================
+TYPE 1 TESTS: Simple linear + elementwise chains
+============================================================
+
+==============================
+Running Model: T1Model1_BasicLinearEltwise
+Input shape: (512, 16)
+==============================
+/sw/pkgs/arc/mamba/py3.12/lib/python3.12/site-packages/torch/utils/cpp_extension.py:1965: UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation.
+If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'].
+  warnings.warn(
+=== Greedy ===
+max diff: 0.0
+   fusion_0 size: 3 inputs: ['linear'] output: add
+/sw/pkgs/arc/mamba/py3.12/lib/python3.12/site-packages/torch/utils/cpp_extension.py:1965: UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation.
+If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'].
+  warnings.warn(
+
+=== Priority ===
+max diff: 0.0
+   fusion_relu_fusion_mul_fusion_add size: 3 inputs: ['linear'] output: add
+
+=== Timing (ms/iter) ===
+Baseline (no fusion): 0.057 ms
+Greedy fused:         0.053 ms
+Priority fused:       0.053 ms
+
+==============================
+Running Model: T1Model2_TwoLinearSegments
+Input shape: (512, 16)
+==============================
+/sw/pkgs/arc/mamba/py3.12/lib/python3.12/site-packages/torch/utils/cpp_extension.py:1965: UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation.
+If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'].
+  warnings.warn(
+/sw/pkgs/arc/mamba/py3.12/lib/python3.12/site-packages/torch/utils/cpp_extension.py:1965: UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation.
+If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'].
+  warnings.warn(
+=== Greedy ===
+max diff: 0.0
+   fusion_0 size: 3 inputs: ['linear1'] output: add
+   fusion_1 size: 2 inputs: ['linear2'] output: add_1
+/sw/pkgs/arc/mamba/py3.12/lib/python3.12/site-packages/torch/utils/cpp_extension.py:1965: UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation.
+If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'].
+  warnings.warn(
+/sw/pkgs/arc/mamba/py3.12/lib/python3.12/site-packages/torch/utils/cpp_extension.py:1965: UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation.
+If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'].
+  warnings.warn(
+
+=== Priority ===
+max diff: 0.0
+   fusion_relu_fusion_mul_fusion_add size: 3 inputs: ['linear1'] output: add
+   fusion_relu_1_fusion_add_1 size: 2 inputs: ['linear2'] output: add_1
+
+=== Timing (ms/iter) ===
+Baseline (no fusion): 0.099 ms
+Greedy fused:         0.103 ms
+Priority fused:       0.103 ms
+
+==============================
+Running Model: T1Model3_LongEltwiseChain
+Input shape: (512, 16)
+==============================
+/sw/pkgs/arc/mamba/py3.12/lib/python3.12/site-packages/torch/utils/cpp_extension.py:1965: UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation.
+If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'].
+  warnings.warn(
+=== Greedy ===
+max diff: 0.0
+   fusion_0 size: 5 inputs: ['linear'] output: relu
+
+=== Priority ===
+max diff: 0.0
+   fusion_add_fusion_add_1_fusion_mul_fusion_mul_1_fusion_relu size: 5 inputs: ['linear'] output: relu
+
+=== Timing (ms/iter) ===
+Baseline (no fusion): 0.075 ms
+Greedy fused:         0.057 ms
+Priority fused:       0.056 ms

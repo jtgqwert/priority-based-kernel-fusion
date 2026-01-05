@@ -1,0 +1,90 @@
+"alpha": 1.0,
+"beta": 10.0,
+"gamma": 0.0,
+"k_cap": None,
+
+=== Greedy ===
+max diff: 1.1920928955078125e-07
+   fusion_0 size: 37 inputs: ['lin'] output: sigmoid
+
+=== Priority ===
+max diff: 1.1920928955078125e-07
+   fusion_relu_fusion_mul_fusion_add_fusion_relu_1_fusion_mul_1_fusion_add_1_fusion_relu_2_fusion_mul_2_fusion_add_2_fusion_relu_3_fusion_mul_3_fusion_add_3_fusion_relu_4_fusion_mul_4_fusion_add_4_fusion_relu_5_fusion_mul_5_fusion_add_5_fusion_relu_6_fusion_mul_6_fusion_add_6_fusion_relu_7_fusion_mul_7_fusion_add_7_fusion_relu_8_fusion_mul_8_fusion_add_8_fusion_relu_9_fusion_mul_9_fusion_add_9_fusion_relu_10_fusion_mul_10_fusion_add_10_fusion_relu_11_fusion_mul_11_fusion_add_11_fusion_sigmoid size: 37 inputs: ['lin'] output: sigmoid
+
+=== Timing (ms/iter) ===
+Baseline (no fusion): 0.333 ms
+Greedy fused:         0.100 ms
+Priority fused:       0.100 ms
+
+"alpha": 1.0,
+"beta": 1.0,
+"gamma": 0.0,
+"k_cap": None,
+
+=== Greedy ===
+max diff: 1.1920928955078125e-07
+   fusion_0 size: 37 inputs: ['lin'] output: sigmoid
+
+=== Priority ===
+max diff: 1.1920928955078125e-07
+   fusion_relu_fusion_mul_fusion_add_fusion_relu_1_fusion_mul_1_fusion_add_1_fusion_relu_2_fusion_mul_2_fusion_add_2_fusion_relu_3_fusion_mul_3_fusion_add_3_fusion_relu_4_fusion_mul_4_fusion_add_4_fusion_relu_5_fusion_mul_5_fusion_add_5_fusion_relu_6_fusion_mul_6_fusion_add_6_fusion_relu_7_fusion_mul_7_fusion_add_7_fusion_relu_8_fusion_mul_8_fusion_add_8_fusion_relu_9_fusion_mul_9_fusion_add_9_fusion_relu_10_fusion_mul_10_fusion_add_10_fusion_relu_11_fusion_mul_11_fusion_add_11_fusion_sigmoid size: 37 inputs: ['lin'] output: sigmoid
+
+=== Timing (ms/iter) ===
+Baseline (no fusion): 0.378 ms
+Greedy fused:         0.103 ms
+Priority fused:       0.102 ms
+
+"alpha": 1.0,
+"beta": 1.0,
+"gamma": 0.0,
+"k_cap": 16,
+
+=== Greedy ===
+max diff: 1.1920928955078125e-07
+   fusion_0 size: 37 inputs: ['lin'] output: sigmoid
+
+=== Priority ===
+max diff: 1.1920928955078125e-07
+   fusion_relu_fusion_mul_fusion_add_fusion_relu_1_fusion_mul_1_fusion_add_1_fusion_relu_2_fusion_mul_2_fusion_add_2_fusion_relu_3_fusion_mul_3_fusion_add_3_fusion_relu_4_fusion_mul_4_fusion_add_4_fusion_relu_5_fusion_mul_5_fusion_add_5_fusion_relu_6_fusion_mul_6_fusion_add_6_fusion_relu_7_fusion_mul_7_fusion_add_7_fusion_relu_8_fusion_mul_8_fusion_add_8_fusion_relu_9_fusion_mul_9_fusion_add_9_fusion_relu_10_fusion_mul_10_fusion_add_10_fusion_relu_11_fusion_mul_11_fusion_add_11_fusion_sigmoid size: 37 inputs: ['lin'] output: sigmoid
+
+=== Timing (ms/iter) ===
+Baseline (no fusion): 0.373 ms
+Greedy fused:         0.102 ms
+Priority fused:       0.103 ms
+
+"alpha": 1.0,
+"beta": 1.0,
+"gamma": 0.0,
+"k_cap": 8,
+
+=== Greedy ===
+max diff: 1.1920928955078125e-07
+   fusion_0 size: 37 inputs: ['lin'] output: sigmoid
+
+=== Priority ===
+max diff: 1.1920928955078125e-07
+   fusion_relu_fusion_mul_fusion_add_fusion_relu_1_fusion_mul_1_fusion_add_1_fusion_relu_2_fusion_mul_2_fusion_add_2_fusion_relu_3_fusion_mul_3_fusion_add_3_fusion_relu_4_fusion_mul_4_fusion_add_4_fusion_relu_5_fusion_mul_5_fusion_add_5_fusion_relu_6_fusion_mul_6_fusion_add_6_fusion_relu_7_fusion_mul_7_fusion_add_7_fusion_relu_8_fusion_mul_8_fusion_add_8_fusion_relu_9_fusion_mul_9_fusion_add_9_fusion_relu_10_fusion_mul_10_fusion_add_10_fusion_relu_11_fusion_mul_11_fusion_add_11_fusion_sigmoid size: 37 inputs: ['lin'] output: sigmoid
+
+=== Timing (ms/iter) ===
+Baseline (no fusion): 0.381 ms
+Greedy fused:         0.102 ms
+Priority fused:       0.102 ms
+
+"alpha": 1.0,
+"beta": 1.0,
+"gamma": 0.0,
+"k_cap": 4,
+
+=== Greedy ===
+max diff: 1.1920928955078125e-07
+   fusion_0 size: 37 inputs: ['lin'] output: sigmoid
+
+=== Priority ===
+max diff: 1.1920928955078125e-07
+   fusion_relu_fusion_mul_fusion_add_fusion_relu_1_fusion_mul_1_fusion_add_1_fusion_relu_2_fusion_mul_2_fusion_add_2_fusion_relu_3_fusion_mul_3_fusion_add_3_fusion_relu_4_fusion_mul_4_fusion_add_4_fusion_relu_5_fusion_mul_5_fusion_add_5_fusion_relu_6_fusion_mul_6_fusion_add_6_fusion_relu_7_fusion_mul_7_fusion_add_7_fusion_relu_8_fusion_mul_8_fusion_add_8_fusion_relu_9_fusion_mul_9_fusion_add_9_fusion_relu_10_fusion_mul_10_fusion_add_10_fusion_relu_11_fusion_mul_11_fusion_add_11_fusion_sigmoid size: 37 inputs: ['lin'] output: sigmoid
+
+=== Timing (ms/iter) ===
+Baseline (no fusion): 0.381 ms
+Greedy fused:         0.103 ms
+Priority fused:       0.104 ms
+

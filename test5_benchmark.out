@@ -1,0 +1,80 @@
+============================================================
+TYPE 5 TESTS: Edge cases / stress patterns
+============================================================
+
+==============================
+Running Model: T5Model1_SingleRelu
+Input shape: (512, 16)
+==============================
+=== Greedy ===
+max diff: 0.0
+/sw/pkgs/arc/mamba/py3.12/lib/python3.12/site-packages/torch/utils/cpp_extension.py:1965: UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation.
+If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'].
+  warnings.warn(
+
+=== Priority ===
+max diff: 0.0
+   fusion_relu size: 1 inputs: ['x'] output: relu
+
+=== Timing (ms/iter) ===
+Baseline (no fusion): 0.013 ms
+Greedy fused:         0.013 ms
+Priority fused:       0.019 ms
+
+==============================
+Running Model: T5Model2_OnlyLinear
+Input shape: (512, 16)
+==============================
+=== Greedy ===
+max diff: 0.0
+
+=== Priority ===
+max diff: 0.0
+
+=== Timing (ms/iter) ===
+Baseline (no fusion): 0.023 ms
+Greedy fused:         0.025 ms
+Priority fused:       0.025 ms
+
+==============================
+Running Model: T5Model3_VeryLongChain
+Input shape: (512, 16)
+==============================
+/sw/pkgs/arc/mamba/py3.12/lib/python3.12/site-packages/torch/utils/cpp_extension.py:1965: UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation.
+If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'].
+  warnings.warn(
+=== Greedy ===
+max diff: 2.384185791015625e-07
+   fusion_0 size: 8 inputs: ['x'] output: relu_2
+/sw/pkgs/arc/mamba/py3.12/lib/python3.12/site-packages/torch/utils/cpp_extension.py:1965: UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation.
+If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'].
+  warnings.warn(
+
+=== Priority ===
+max diff: 2.384185791015625e-07
+   fusion_add_fusion_relu_fusion_add_1_fusion_mul_fusion_relu_1_fusion_mul_1_fusion_add_2_fusion_relu_2 size: 8 inputs: ['x'] output: relu_2
+
+=== Timing (ms/iter) ===
+Baseline (no fusion): 0.075 ms
+Greedy fused:         0.028 ms
+Priority fused:       0.027 ms
+
+==============================
+Running Model: T5Model4_LinearEltwiseLinear
+Input shape: (512, 16)
+==============================
+/sw/pkgs/arc/mamba/py3.12/lib/python3.12/site-packages/torch/utils/cpp_extension.py:1965: UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation.
+If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'].
+  warnings.warn(
+=== Greedy ===
+max diff: 0.0
+   fusion_0 size: 3 inputs: ['linear1'] output: relu
+
+=== Priority ===
+max diff: 0.0
+   fusion_add_fusion_mul_fusion_relu size: 3 inputs: ['linear1'] output: relu
+
+=== Timing (ms/iter) ===
+Baseline (no fusion): 0.077 ms
+Greedy fused:         0.073 ms
+Priority fused:       0.072 ms

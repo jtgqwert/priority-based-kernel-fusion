@@ -1,0 +1,100 @@
+########## gamma = 0.0, k_cap = None ##########
+=== Greedy ===
+max diff: 1.1920928955078125e-07
+   fusion_0 size: 12 inputs: ['lin0'] output: add_3
+   fusion_1 size: 24 inputs: ['lin1'] output: add_11
+   fusion_2 size: 37 inputs: ['lin2'] output: sigmoid
+
+=== Priority (gamma=0.0, k_cap=None) ===
+max diff: 1.1920928955078125e-07
+   fusion_relu_fusion_mul_fusion_add_fusion_relu_1_fusion_mul_1_fusion_add_1_fusion_relu_2_fusion_mul_2_fusion_add_2_fusion_relu_3_fusion_mul_3_fusion_add_3 size: 12 inputs: ['lin0'] output: add_3
+   fusion_relu_4_fusion_mul_4_fusion_add_4_fusion_relu_5_fusion_mul_5_fusion_add_5_fusion_relu_6_fusion_mul_6_fusion_add_6_fusion_relu_7_fusion_mul_7_fusion_add_7_fusion_relu_8_fusion_mul_8_fusion_add_8_fusion_relu_9_fusion_mul_9_fusion_add_9_fusion_relu_10_fusion_mul_10_fusion_add_10_fusion_relu_11_fusion_mul_11_fusion_add_11 size: 24 inputs: ['lin1'] output: add_11
+   fusion_relu_12_fusion_mul_12_fusion_add_12_fusion_relu_13_fusion_mul_13_fusion_add_13_fusion_relu_14_fusion_mul_14_fusion_add_14_fusion_relu_15_fusion_mul_15_fusion_add_15_fusion_relu_16_fusion_mul_16_fusion_add_16_fusion_relu_17_fusion_mul_17_fusion_add_17_fusion_relu_18_fusion_mul_18_fusion_add_18_fusion_relu_19_fusion_mul_19_fusion_add_19_fusion_relu_20_fusion_mul_20_fusion_add_20_fusion_relu_21_fusion_mul_21_fusion_add_21_fusion_relu_22_fusion_mul_22_fusion_add_22_fusion_relu_23_fusion_mul_23_fusion_add_23_fusion_sigmoid size: 37 inputs: ['lin2'] output: sigmoid
+
+=== Timing (ms/iter) ===
+Baseline (no fusion): 0.777 ms
+Greedy fused:         0.296 ms
+Priority fused:       0.306 ms
+------------------------------------------------------------
+
+
+########## gamma = 0.2, k_cap = None ##########
+=== Greedy ===
+max diff: 1.1920928955078125e-07
+   fusion_0 size: 12 inputs: ['lin0'] output: add_3
+   fusion_1 size: 24 inputs: ['lin1'] output: add_11
+   fusion_2 size: 37 inputs: ['lin2'] output: sigmoid
+
+=== Priority (gamma=0.2, k_cap=None) ===
+max diff: 1.1920928955078125e-07
+   fusion_relu_fusion_mul_fusion_add_fusion_relu_1_fusion_mul_1_fusion_add_1_fusion_relu_2_fusion_mul_2_fusion_add_2_fusion_relu_3_fusion_mul_3_fusion_add_3 size: 12 inputs: ['lin0'] output: add_3
+   fusion_relu_4_fusion_mul_4_fusion_add_4_fusion_relu_5_fusion_mul_5_fusion_add_5_fusion_relu_6_fusion_mul_6_fusion_add_6_fusion_relu_7_fusion_mul_7_fusion_add_7_fusion_relu_8_fusion_mul_8_fusion_add_8_fusion_relu_9_fusion_mul_9_fusion_add_9_fusion_relu_10_fusion_mul_10_fusion_add_10_fusion_relu_11_fusion_mul_11_fusion_add_11 size: 24 inputs: ['lin1'] output: add_11
+   fusion_relu_12_fusion_mul_12_fusion_add_12_fusion_relu_13_fusion_mul_13_fusion_add_13_fusion_relu_14_fusion_mul_14_fusion_add_14_fusion_relu_15_fusion_mul_15_fusion_add_15_fusion_relu_16_fusion_mul_16_fusion_add_16_fusion_relu_17_fusion_mul_17_fusion_add_17_fusion_relu_18_fusion_mul_18_fusion_add_18_fusion_relu_19_fusion_mul_19_fusion_add_19_fusion_relu_20_fusion_mul_20_fusion_add_20_fusion_relu_21_fusion_mul_21_fusion_add_21_fusion_relu_22_fusion_mul_22_fusion_add_22_fusion_relu_23_fusion_mul_23_fusion_add_23_fusion_sigmoid size: 37 inputs: ['lin2'] output: sigmoid
+
+=== Timing (ms/iter) ===
+Baseline (no fusion): 0.767 ms
+Greedy fused:         0.298 ms
+Priority fused:       0.307 ms
+------------------------------------------------------------
+
+
+########## gamma = 0.2, k_cap = 8 ##########
+=== Greedy ===
+max diff: 1.1920928955078125e-07
+   fusion_0 size: 12 inputs: ['lin0'] output: add_3
+   fusion_1 size: 24 inputs: ['lin1'] output: add_11
+   fusion_2 size: 37 inputs: ['lin2'] output: sigmoid
+
+=== Priority (gamma=0.2, k_cap=8) ===
+max diff: 1.1920928955078125e-07
+   fusion_relu_fusion_mul_fusion_add_fusion_relu_1_fusion_mul_1_fusion_add_1_fusion_relu_2_fusion_mul_2 size: 8 inputs: ['lin0'] output: mul_2
+   fusion_add_2_fusion_relu_3_fusion_mul_3_fusion_add_3 size: 4 inputs: ['mul_2'] output: add_3
+   fusion_relu_4_fusion_mul_4_fusion_add_4_fusion_relu_5_fusion_mul_5_fusion_add_5_fusion_relu_6_fusion_mul_6 size: 8 inputs: ['lin1'] output: mul_6
+   fusion_add_6_fusion_relu_7_fusion_mul_7_fusion_add_7_fusion_relu_8_fusion_mul_8_fusion_add_8_fusion_relu_9 size: 8 inputs: ['mul_6'] output: relu_9
+   fusion_mul_9_fusion_add_9_fusion_relu_10_fusion_mul_10_fusion_add_10_fusion_relu_11_fusion_mul_11_fusion_add_11 size: 8 inputs: ['relu_9'] output: add_11
+   fusion_relu_12_fusion_mul_12_fusion_add_12_fusion_relu_13_fusion_mul_13_fusion_add_13_fusion_relu_14_fusion_mul_14 size: 8 inputs: ['lin2'] output: mul_14
+   fusion_add_14_fusion_relu_15_fusion_mul_15_fusion_add_15_fusion_relu_16_fusion_mul_16_fusion_add_16_fusion_relu_17 size: 8 inputs: ['mul_14'] output: relu_17
+   fusion_mul_17_fusion_add_17_fusion_relu_18_fusion_mul_18_fusion_add_18_fusion_relu_19_fusion_mul_19_fusion_add_19 size: 8 inputs: ['relu_17'] output: add_19
+   fusion_relu_20_fusion_mul_20_fusion_add_20_fusion_relu_21_fusion_mul_21_fusion_add_21_fusion_relu_22_fusion_mul_22 size: 8 inputs: ['add_19'] output: mul_22
+   fusion_add_22_fusion_relu_23_fusion_mul_23_fusion_add_23_fusion_sigmoid size: 5 inputs: ['mul_22'] output: sigmoid
+
+=== Timing (ms/iter) ===
+Baseline (no fusion): 0.829 ms
+Greedy fused:         0.297 ms
+Priority fused:       0.463 ms
+------------------------------------------------------------
+
+
+########## gamma = 0.2, k_cap = 4 ##########
+=== Greedy ===
+max diff: 1.1920928955078125e-07
+   fusion_0 size: 12 inputs: ['lin0'] output: add_3
+   fusion_1 size: 24 inputs: ['lin1'] output: add_11
+   fusion_2 size: 37 inputs: ['lin2'] output: sigmoid
+
+=== Priority (gamma=0.2, k_cap=4) ===
+max diff: 1.1920928955078125e-07
+   fusion_relu_fusion_mul_fusion_add_fusion_relu_1 size: 4 inputs: ['lin0'] output: relu_1
+   fusion_mul_1_fusion_add_1_fusion_relu_2_fusion_mul_2 size: 4 inputs: ['relu_1'] output: mul_2
+   fusion_add_2_fusion_relu_3_fusion_mul_3_fusion_add_3 size: 4 inputs: ['mul_2'] output: add_3
+   fusion_relu_4_fusion_mul_4_fusion_add_4_fusion_relu_5 size: 4 inputs: ['lin1'] output: relu_5
+   fusion_mul_5_fusion_add_5_fusion_relu_6_fusion_mul_6 size: 4 inputs: ['relu_5'] output: mul_6
+   fusion_add_6_fusion_relu_7_fusion_mul_7_fusion_add_7 size: 4 inputs: ['mul_6'] output: add_7
+   fusion_relu_8_fusion_mul_8_fusion_add_8_fusion_relu_9 size: 4 inputs: ['add_7'] output: relu_9
+   fusion_mul_9_fusion_add_9_fusion_relu_10_fusion_mul_10 size: 4 inputs: ['relu_9'] output: mul_10
+   fusion_add_10_fusion_relu_11_fusion_mul_11_fusion_add_11 size: 4 inputs: ['mul_10'] output: add_11
+   fusion_relu_12_fusion_mul_12_fusion_add_12_fusion_relu_13 size: 4 inputs: ['lin2'] output: relu_13
+   fusion_mul_13_fusion_add_13_fusion_relu_14_fusion_mul_14 size: 4 inputs: ['relu_13'] output: mul_14
+   fusion_add_14_fusion_relu_15_fusion_mul_15_fusion_add_15 size: 4 inputs: ['mul_14'] output: add_15
+   fusion_relu_16_fusion_mul_16_fusion_add_16_fusion_relu_17 size: 4 inputs: ['add_15'] output: relu_17
+   fusion_mul_17_fusion_add_17_fusion_relu_18_fusion_mul_18 size: 4 inputs: ['relu_17'] output: mul_18
+   fusion_add_18_fusion_relu_19_fusion_mul_19_fusion_add_19 size: 4 inputs: ['mul_18'] output: add_19
+   fusion_relu_20_fusion_mul_20_fusion_add_20_fusion_relu_21 size: 4 inputs: ['add_19'] output: relu_21
+   fusion_mul_21_fusion_add_21_fusion_relu_22_fusion_mul_22 size: 4 inputs: ['relu_21'] output: mul_22
+   fusion_add_22_fusion_relu_23_fusion_mul_23_fusion_add_23 size: 4 inputs: ['mul_22'] output: add_23
+
+=== Timing (ms/iter) ===
+Baseline (no fusion): 0.775 ms
+Greedy fused:         0.297 ms
+Priority fused:       0.673 ms
+------------------------------------------------------------
